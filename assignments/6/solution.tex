@@ -12,14 +12,12 @@
 
 \begin{center}
 {\large Technical Neural Networks Assignment Sheet 6}\\[4pt]
-{\bfseries Names: Mohamadhosein Sabaghi (50547423)}
+{\bfseries Names: Mohamadhosein Sabaghi (50547423)  Raana Pouria (50608782)}
 \end{center}
-
-{\small (Programming Assignment PA-C is solved separately.)}
 
 \section*{Assignment 27}
 
-\textbf{Common aspects.}
+Common aspects:
 \begin{itemize}
   \item Both are feed-forward networks trained in a supervised way.
   \item Both are universal function approximators, usable for regression and classification.
@@ -27,34 +25,33 @@
   in layers (input $\to$ hidden/RBF $\to$ output).
 \end{itemize}
 
-\textbf{Different aspects.}
+Different aspects:
 \begin{itemize}
-  \item \textbf{Depth/structure:} RBF networks always have exactly 3 layers; MLPs can have 2 or
+  \item Depth/structure: RBF networks always have exactly 3 layers; MLPs can have 2 or
   more layers.
-  \item \textbf{Hidden-unit response:} MLP hidden neurons apply a transfer function to a
-  \emph{weighted sum} of inputs -- their response extends along a hyperplane, i.e.\ it is
-  \emph{global}. RBF neurons apply a unimodal function to the \emph{distance to a center} -- their
-  response is \emph{local}, decaying to $\approx 0$ away from their own center.
-  \item \textbf{Output layer:} RBF output neurons are always linear (identity transfer function,
+  \item Hidden-unit response: MLP hidden neurons apply a transfer function to a
+  weighted sum of inputs -- their response extends along a hyperplane, i.e.\ it is
+  global. RBF neurons apply a unimodal function to the distance to a center -- their
+  response is local, decaying to $\approx 0$ away from their own center.
+  \item Output layer: RBF output neurons are always linear (identity transfer function,
   just a weighted sum); MLP layers (including usually the output) are typically nonlinear.
-  \item \textbf{Training:} RBF training splits into two simpler, largely independent
+  \item Training: RBF training splits into two simpler, largely independent
   sub-problems -- setting the centers/widths, then solving for the output weights, which is a
-  \emph{linear} least-squares problem (exactly solvable, e.g.\ via the Moore-Penrose
-  pseudo-inverse, assignment 29). MLP training requires nonlinear Backpropagation of Error through
+  linear least-squares problem. MLP training requires nonlinear Backpropagation of Error through
   every layer at once -- a nonconvex problem with local minima and more hyperparameter tuning.
-  \item \textbf{Interpretability:} RBF centers are interpretable as prototype points in input
+  \item Interpretability: RBF centers are interpretable as prototype points in input
   space; MLP hidden units (hyperplanes) are less directly interpretable.
-  \item \textbf{Scaling with input dimension:} covering an $N$-dimensional space with local
+  \item Scaling with input dimension: covering an $N$-dimensional space with local
   receptive fields needs a number of RBF neurons that grows rapidly with $N$ (curse of
   dimensionality hits RBF harder); MLP hyperplane-based hidden units scale better to high $N$.
-  \item \textbf{Extrapolation:} RBF outputs fall back to $\approx 0$ (or BIAS) far from all
+  \item Extrapolation: RBF outputs fall back to $\approx 0$ (or BIAS) far from all
   centers -- safe but uninformative outside the training range. MLP units don't vanish away from
   training data, so they can extrapolate further, for better or worse.
-  \item \textbf{Depth / hierarchical features:} MLPs can stack many hidden layers for hierarchical
+  \item Depth / hierarchical features: MLPs can stack many hidden layers for hierarchical
   feature learning; RBF networks are inherently shallow.
 \end{itemize}
 
-\textbf{Applications.} RBF networks suit low-to-moderate-dimensional function
+Applications: RBF networks suit low-to-moderate-dimensional function
 approximation/interpolation with clear local cluster structure, and settings needing fast, reliable
 training with few hyperparameters. MLPs suit high-dimensional inputs (e.g.\ images), large and
 complex datasets, and tasks that benefit from deep hierarchical feature extraction or good
@@ -63,24 +60,23 @@ extrapolation behavior.
 \section*{Assignment 28}
 
 \begin{itemize}
-  \item \textbf{Completely Uninformed:} with little or no prior knowledge about the data, the
-  input space is simply covered \emph{uniformly} with centers (e.g.\ a regular grid, or randomly
+  \item Completely Uninformed: with little or no prior knowledge about the data, the
+  input space is simply covered uniformly with centers (e.g.\ a regular grid, or randomly
   placed with even density).
-  \item \textbf{Input Data Driven:} centers are positioned/adjusted according to the
-  \emph{distribution of the input data itself}, independent of the teacher values. Variants:
+  \item Input Data Driven: centers are positioned/adjusted according to the
+  distribution of the input data itself, independent of the teacher values. Variants:
   heuristically picking a subset of the training points as centers, unsupervised clustering
   (e.g.\ $k$-means) to find data-driven centers, or self-organized approaches (e.g.\ a
   self-organizing map) producing the centers.
-  \item \textbf{Error Driven:} centers (and widths) are adjusted with respect to the
-  \emph{output error}, i.e.\ supervised learning -- e.g.\ gradient descent on the global error $F$,
+  \item Error Driven: centers (and widths) are adjusted with respect to the
+  output error, i.e.\ supervised learning -- e.g.\ gradient descent on the global error $F$,
   using exactly the $\partial F/\partial C_k$ and $\partial F/\partial s_k$ derived in
   assignment 32.
 \end{itemize}
 
 \section*{Assignment 29}
 
-Fixed centers/widths, so only the $K{\times}M$ output weight matrix $\mathbf G$ (entries
-$g_{k,m}$; the lecture calls the same object $\mathbf W$) must be found, from the $P{\times}K$
+Fixed centers/widths, so only the $K{\times}M$ output weight matrix $\mathbf G$ must be found, from the $P{\times}K$
 matrix $\mathbf R$ of RBF outputs ($R_{pk}={}^pr_k$) via
 \[
   \mathbf R^{+} = (\mathbf R^{T}\mathbf R)^{-1}\mathbf R^{T}, \qquad \mathbf G = \mathbf R^{+}\hat{\mathbf Y}
@@ -126,21 +122,20 @@ Summing all five steps:
 
 \section*{Assignment 30}
 
-Aspects to report when an AI system was used, extending the set from the previous sheets:
 \begin{enumerate}
   \item Which AI system(s) were used (name, and model/version if known).
-  \item Which prompt(s) were used (verbatim, or a close summary).
+  \item Which prompt(s) were used.
   \item What percentage of the final solution the AI contributed.
   \item Whether/why/when/how often the AI session had to be reset to get a usable answer.
   \item Which AI-generated answers were discarded, and why.
-  \item \textbf{How did you check that the AI answer is correct?} (e.g.\ hand-recomputation,
+  \item How did you check that the AI answer is correct? (e.g.\ hand-recomputation,
   cross-checking against the lecture slides or the primary literature, running/testing code,
   consulting a second independent source.)
-  \item \emph{(proposed additions)} Which parts of the AI's draft were edited or rewritten by hand
+  \item Which parts of the AI's draft were edited or rewritten by hand
   afterwards, and why.
   \item Any limitations or open uncertainties that remain even after verification.
   \item Whether the AI was given the course material (slides/assignment text) directly, or
-  answered purely from its own general training knowledge -- relevant for judging reliability.
+  answered purely from its own general training knowledge.
 \end{enumerate}
 
 \section*{Assignment 31}
@@ -151,7 +146,7 @@ to elliptical (axis-dependent) characteristics. AI contribution: the formulas an
 are as given by the AI; I verified them by checking that setting all $s_{nk}$ equal collapses the
 elliptical formula back to the standard radial/Gaussian one exactly, and that the level sets
 $z_k=\text{const}$ are indeed axis-aligned ellipses. No re-prompting or discarded answers were
-needed. (Aspects reported per assignment 30, items 1-6 above.)
+needed.
 
 \textbf{What changes.} Standard RBF neurons use one shared width $s_k$ for the squared distance in
 \emph{all} directions equally:
@@ -189,8 +184,6 @@ angles, not just axis-aligned ones.)
 \section*{Assignment 32}
 
 \[
-  F = \frac12\sum_{p=1}^P\sum_{m=1}^M\left({}^p\hat y_m-{}^py_m\right)^2, \qquad
-  z_k({}^p\mathbf X) = \exp\!\left(-\frac{\|{}^p\mathbf X-\mathbf C_k\|^2}{2s_k^2}\right), \qquad
   {}^py_m = \sum_{k=1}^K w_{km}\,z_k({}^p\mathbf X)
 \]
 
