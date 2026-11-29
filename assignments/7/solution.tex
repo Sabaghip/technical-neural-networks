@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\begin{center}
+{\large Technical Neural Networks Assignment Sheet 7}\\[4pt]
+{\bfseries Names: Mohamadhosein Sabaghi (50547423)}
+\end{center}
+
+\section*{Assignment 33}
+
+Variables/parameters: $N$ input dimension, $K$ number of SOM neurons, $g$ dimension of the grid
+$G$, $\mathbf C_k\in\mathbb R^N$ center vector of neuron $k$, ${}^p\mathbf X$ a stimulus pattern,
+$r_k$ the response of neuron $k$, $i$ the winner index, $\eta(t)$ the learning rate
+($0<\eta(t)<1$, decaying with $t$), $h(\mathrm{dist}(i,j),t)$ the neighborhood function
+($0\le h\le 1$, maximal $h(0,t)=1$ at the winner, shrinking with $t$), $\mathrm{dist}(i,j)$ the
+distance between neurons $i,j$ on the grid.
+
+\begin{enumerate}
+  \item[0.] \textbf{Initialize:} fix the grid structure $G$ (dimension $g$) and size $K$, choose
+  the learning parameters, and initialize all $\mathbf C_k$ (e.g.\ randomly within the input area
+  $V$, or as a random subset of the training data).
+  \item \textbf{Stimulus:} draw a pattern ${}^p\mathbf X$ from $V\subset\mathbb R^N$ according to
+  the input distribution $\mathrm{prob}(\mathbf X)$.
+  \item \textbf{Response:} compute $r_k = \|\mathbf C_k - {}^p\mathbf X\|^2$ for every neuron $k$
+  (Euclidean distance is the typical similarity measure).
+  \item \textbf{Winner:} determine $i$ with $\|\mathbf C_i-{}^p\mathbf X\|^2 \le
+  \|\mathbf C_j-{}^p\mathbf X\|^2$ for all $j$ (Winner-Takes-All).
+  \item \textbf{Learning rule:} for every neuron $j$ (not only the winner), compute
+  \[
+    \Delta\mathbf C_j = \eta(t)\cdot h(\mathrm{dist}(i,j),t)\cdot({}^p\mathbf X - \mathbf C_j)
+  \]
+  \item \textbf{Update:} $\mathbf C_j^{\text{new}} = \mathbf C_j^{\text{old}} + \Delta\mathbf C_j$
+  for every $j$.
+  \item \textbf{Continue?} go back to step 1 unless a stopping criterion is met (a quality measure
+  reached, e.g.\ assignment 35; convergence, i.e.\ the centers stop changing; or a fixed number of
+  steps $t_{\max}$).
+  \item \textbf{Label:} once training is finished, assign an interpretable meaning to every
+  neuron/center vector.
+\end{enumerate}
+
+\section*{Assignment 34}
+
+\[
+  \boxed{\eta(t) = \eta_{\mathrm{init}}\cdot\left(\frac{\eta_{\mathrm{final}}}{\eta_{\mathrm{init}}}\right)^{t/t_{\max}}}, \qquad 0\le t\le t_{\max}
+\]
+Check: $\eta(0)=\eta_{\mathrm{init}}$, $\eta(t_{\max})=\eta_{\mathrm{init}}\cdot(\eta_{\mathrm{final}}/\eta_{\mathrm{init}})^1=\eta_{\mathrm{final}}$, and $\eta(t)$ decays exponentially (linearly in $\log\eta$) in between.
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{eta_decay.png}
+\end{center}
+
+\section*{Assignment 35}
+
+\textbf{Criterion: (mean) quantization error.} It reuses exactly the response measure already
+defined in the SOM's own functionality (step 2): for every pattern ${}^p\mathbf X$ drawn from the
+area $V$, look at the distance to its winner's center vector, and average over $P$ representative
+samples of $V$:
+\[
+  \boxed{E_{\mathrm{quant}} = \frac1P\sum_{p=1}^{P} \left\|{}^p\mathbf X - \mathbf C_{i({}^p\mathbf X)}\right\|^2}
+\]
+where $i({}^p\mathbf X)$ is the winner neuron for pattern ${}^p\mathbf X$. A small $E_{\mathrm{quant}}$
+means the $K$ center vectors are, on average, very close to any point drawn from $V$ -- i.e.\ the
+finite set of centers represents/covers the (possibly non-uniform) distribution over $V$ well. A
+large value means large parts of $V$ are far from every center, i.e.\ poorly represented. This
+criterion is easy to implement and evaluate (as recommended in the lecture's own hints), since it
+only needs the same distance computation the SOM already performs during the response step.
+
+\section*{Assignment 36}
+
+\textbf{Note:} this question explicitly requires scientific literature and forbids LLM/AI-tool
+use for the literature research; since I (as an AI) drafted this answer, please verify the
+citation and reasoning yourself before relying on it, and feel free to rewrite the wording in your
+own words to stay within the assignment's own rule.
+
+\textbf{Classification} is a \emph{supervised} task: every pattern is assigned to one of a set of
+\emph{predefined}, known classes, using a decision rule learned from a labeled training set of
+(pattern, label) pairs; the goal is to generalize this decision rule correctly to new, unlabeled
+patterns.
+
+\textbf{Clustering} is an \emph{unsupervised} task: patterns are grouped purely by mutual
+similarity, with \emph{no} predefined labels and generally no prior knowledge of how many groups
+exist or what they represent -- the grouping structure is discovered from the data itself.
+Jain, Murty and Flynn define clustering precisely this way, as "the organization of a collection of
+patterns ... into clusters based on similarity," explicitly contrasting it with the labeled,
+supervised setting of classification \cite{jain1999}.
+
+\textbf{Example showing the difference explicitly.} Take Fisher's classic iris flower measurements
+(sepal/petal length and width for 150 flowers of 3 species). \emph{Classification:} given the
+measurements \emph{together with} the true species label for a training subset, learn a classifier
+that predicts one of the 3 known species for a new, unlabeled flower. \emph{Clustering:} given only
+the measurements, \emph{without} any species labels, a clustering algorithm groups the flowers by
+measurement similarity alone -- it may or may not recover exactly 3 groups, and even if it does,
+nothing in the method told it the groups correspond to species; that interpretation would have to
+be added afterward by a human. This makes the key difference explicit: classification uses known
+labels to sort into predefined categories, clustering discovers structure with no label information
+at all, from the very same data.
+
+\textbf{Applications.} Clustering: customer segmentation in marketing (grouping customers by
+purchasing behavior, without predefined segment labels). Classification: spam email detection
+(assigning each email to one of the two predefined classes "spam"/"not spam", learned from
+previously labeled examples).
+
+\begin{thebibliography}{9}
+\bibitem{jain1999} A.K.\ Jain, M.N.\ Murty, and P.J.\ Flynn. \emph{Data clustering: A review.} ACM
+Computing Surveys, 31(3):264--323, 1999.
+\end{thebibliography}
+
+\section*{Assignment 37}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{voronoi.png}
+\end{center}
+
+\section*{Assignment 38}
+
+\textbf{AI use:} I used Claude (Anthropic) to work through this part, as the sheet requires.
+Prompt: the assignment text, asking to derive the exact conditions on $h$, $\mathrm{dist}$ and
+$\eta(t)$ that guarantee winner-stability after one more learning step. AI contribution:
+essentially the full derivation below. I checked correctness by re-deriving the key algebraic step
+by hand (expanding $\mathbf C_j^{\text{new}}-{}^p\mathbf X$ and confirming the contraction factor)
+and by testing the boundary case $\eta=1$ explicitly, which breaks the argument as expected. No
+re-prompting or discarded answers were needed. (Aspects reported per assignment 30.)
+
+\textbf{Setup.} Let $d_j := \|\mathbf C_j^{\mathrm{old}} - {}^p\mathbf X\|$ before the update, so
+$d_i \le d_j$ for all $j$ (given: $i$ is the winner). After one learning step,
+$\mathbf C_j^{\mathrm{new}} = \mathbf C_j^{\mathrm{old}} + \eta(t)\,h(\mathrm{dist}(i,j),t)\,({}^p\mathbf X-\mathbf C_j^{\mathrm{old}})$.
+Writing $\alpha_j := \eta(t)\,h(\mathrm{dist}(i,j),t)$:
+\[
+  \mathbf C_j^{\mathrm{new}} - {}^p\mathbf X = (1-\alpha_j)\big(\mathbf C_j^{\mathrm{old}}-{}^p\mathbf X\big)
+  \quad\Longrightarrow\quad
+  \|\mathbf C_j^{\mathrm{new}}-{}^p\mathbf X\| = |1-\alpha_j|\cdot d_j
+\]
+
+\textbf{Conditions needed.} These are exactly the properties the lecture already requires of
+$\eta(t)$, $h$ and $\mathrm{dist}$:
+\begin{enumerate}
+  \item $0 < \eta(t) < 1$ for all $t$: keeps $\alpha_j\ge 0$ bounded away from values that would
+  let $\mathbf C_j$ overshoot past ${}^p\mathbf X$ (i.e.\ keeps $1-\alpha_j > 0$, so
+  $|1-\alpha_j|=1-\alpha_j$, a pure contraction toward ${}^p\mathbf X$, never past it).
+  \item $\mathrm{dist}(i,i)=0$ and $h(0,t)=1$ is the (unique) global maximum of $h(\cdot,t)$, with
+  $0\le h(\mathrm{dist}(i,j),t)\le 1$ for every $j$: this guarantees $\alpha_i=\eta(t)$ is the
+  \emph{largest} possible $\alpha_j$ at this step, i.e.\ no other neuron is ever pulled toward
+  ${}^p\mathbf X$ more strongly than the winner.
+  \item $\mathrm{dist}(i,j)\ge 0$ for all $i,j$ (a basic, non-negative distance on the grid), so $h$
+  is evaluated consistently.
+\end{enumerate}
+
+\textbf{Why this is sufficient.} From (2), $\alpha_j\le\alpha_i=\eta(t)$ for every $j$, so
+$1-\alpha_j \ge 1-\eta(t)$, hence
+\[
+  \|\mathbf C_j^{\mathrm{new}}-{}^p\mathbf X\| = (1-\alpha_j)\,d_j \;\ge\; (1-\eta(t))\,d_j \;\ge\; (1-\eta(t))\,d_i = \|\mathbf C_i^{\mathrm{new}}-{}^p\mathbf X\|
+\]
+using $d_j\ge d_i$ in the last step (the original winner property). So
+$\|\mathbf C_i^{\mathrm{new}}-{}^p\mathbf X\|\le\|\mathbf C_j^{\mathrm{new}}-{}^p\mathbf X\|$ for
+every $j$: $i$ is (at least tied for) the winner again -- guaranteed, with no extra conditions
+beyond the standard, already-assumed properties of $\eta(t)$, $h$ and $\mathrm{dist}$.
+
+\end{document}

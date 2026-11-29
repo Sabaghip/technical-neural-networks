@@ -51,6 +51,11 @@ assignments/
       rbf.py             # the RBF-Net implementation (k-means centers + gradient-descent weights)
       main.py            # trains/evaluates on PA-A's regression dataset
       pinv_compare.py    # EXTRA: gradient descent vs. Moore-Penrose-Pseudo-Inverse
+  7/
+    solution.tex
+    solution.pdf
+    eta_decay.py       # generates the learning-rate decay plot
+    voronoi.py         # generates the Voronoi tessellation diagram
 README.md
 .gitignore
 ```
@@ -70,6 +75,7 @@ PA-A's `data/`) are included, since they're the input data needed to reproduce t
 | [04](assignments/4) | Typical single-step learning curve · the effect of linear vs. logarithmic axis scaling on reading a learning curve · why MLPs can solve the 8-3-8 and 8-2-8 encoder-decoder tasks but not 8-1-8 · deriving the weight-decay (L2-regularized) learning rule · deriving the input-space gradient of the error for gradient-based input optimization · **PA-B:** trained the same from-scratch MLP on 8-3-8, 8-2-8 and 64-6-64 encoder-decoder tasks, empirically confirming the binary-code / convex-polygon arguments from assignment 18 | ✅ done |
 | [05](assignments/5) | Explaining Resilient Propagation (RPROP) with literature citation · single-step vs. cumulative learning (revisited) · why a 1/t learning-rate schedule can stall training · proving an all-identity MLP of any depth collapses to a single 2-layer Perceptron (vector-matrix proof) · overfitting & weight decay · generalization with an original example | ✅ done |
 | [06](assignments/6) | MLP vs. RBF-network comparison · the three philosophies for setting RBF centers/widths · counting multiplications for the Moore-Penrose-Pseudo-Inverse weight solution · proposing AI-disclosure reporting aspects · extending RBF neurons from radial to elliptical (anisotropic) characteristics · deriving RBF gradients w.r.t. centers and widths · **PA-C:** a from-scratch RBF-Net (k-means centers, gradient-descent weights), empirically confirming the Moore-Penrose-Pseudo-Inverse theory from assignment 29 | ✅ done |
+| [07](assignments/7) | The 8-step Self-Organizing Map training algorithm · exponential learning-rate decay · a proposed SOM quality criterion (quantization error) · classification vs. clustering with a literature citation · Voronoi tessellation of 8 points · a formal proof of winner-stability under a single SOM learning step | ✅ done |
 
 *(This table — and the skills list below — is updated as each new assignment is completed.)*
 
@@ -122,6 +128,10 @@ PA-A's `data/`) are included, since they're the input data needed to reproduce t
   comparison
 - Deriving gradients of a Gaussian-RBF error function with respect to centers and widths, and
   proposing a formula-based anisotropic (elliptical) RBF extension
+- Describing and formally analyzing Self-Organizing Maps: the training algorithm, learning-rate
+  schedules, a proposed quality criterion, and a convergence/stability proof
+- Distinguishing classification from clustering with a properly cited literature source, and
+  computing/visualizing a Voronoi tessellation
 
 ## Tools
 
