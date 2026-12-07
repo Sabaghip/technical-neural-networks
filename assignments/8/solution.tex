@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\begin{center}
+{\large Technical Neural Networks Assignment Sheet 8}\\[4pt]
+Names: Mohamadhosein Sabaghi (50547423)
+\end{center}
+
+(Programming Assignment PA-D is solved separately.)
+
+\section*{Assignment 39}
+
+A classical SOM or Neural-Gas only has one single network to cover the whole input area V. If V
+is not one connected piece, but has gaps or consists of several separate parts, the single network
+is forced to stretch over the gaps anyway, and this causes twisting, the grid gets pulled into a
+shape that does not really fit the data (we saw this effect with a SOM trying to cover a circle).
+Multi-SOM and Multi-Neural-Gas fix this by using several smaller partner networks instead of one
+big one. Each partner network can specialize on one part of the input space, so a non-contiguous
+area with gaps is no longer a problem, every disjoint region just gets its own partner net.
+
+Second advantage, at least for Multi-Neural-Gas: a normal Neural-Gas has to sort a list L of all K
+neurons by their response at every single learning step, which gets slower the bigger K is. Since
+every partner network in a Multi-Neural-Gas is much smaller than one combined big network would
+be, sorting this list is a lot cheaper, so training is noticeably faster.
+
+\section*{Assignment 40}
+
+A good clustering is one where points inside the same cluster are close to each other (similar),
+while points in different clusters are far apart (dissimilar). So we want high similarity within a
+cluster and low similarity between clusters.
+
+The Silhouette Coefficient puts this into one number per data point: for point i let a(i) be the
+average distance to the other points in its own cluster, and b(i) the average distance to the
+points of the nearest other cluster. Then
+
+\[
+s(i) = \frac{b(i) - a(i)}{\max(a(i), b(i))}
+\]
+
+s(i) is close to 1 if the point fits its own cluster well and is far from the next cluster, close to 0
+if it is right on the border between two clusters, and negative if it would actually fit better in
+another cluster. Averaging s(i) over all points gives one overall quality number for the whole
+clustering, and this is basically the criterion I would use: compute the mean silhouette value and
+the higher it is the better the clustering.
+
+Two other criteria do something similar with a different formula. The Calinski-Harabasz
+criterion looks at the ratio between how spread out the cluster centers are from each other
+(between-cluster variance) and how spread out the points are within their own cluster
+(within-cluster variance), a higher ratio means better separated, more compact clusters. The gap
+statistic compares the within-cluster spread of the real data against what you would expect from
+just random, uniformly distributed data with no real cluster structure at all, and is mostly used
+to decide how many clusters k actually makes sense, not just to judge a given clustering.
+
+\section*{Assignment 41}
+
+A ROLF neuron that is accepting (the stimulus pX lies inside its perceptive area) and is also the
+closest such neuron gets its center and its size adapted.
+
+Center:
+\[
+C_i(t+1) = C_i(t) + \eta_c (pX - C_i)
+\]
+This just moves the center a bit towards the stimulus, $\eta_c$ is the learning rate for the
+centers, same idea as in SOM/Neural-Gas.
+
+Size:
+\[
+\sigma_i(t+1) = \sigma_i(t) + \eta_\sigma (d - \sigma_i), \qquad d = \|pX - C_i\|
+\]
+here d is the distance between the stimulus and the center, and $\eta_\sigma$ is the learning rate
+for the size. This moves $\sigma_i$ towards the actual distance d: if the stimulus was closer than
+the current size, $\sigma_i$ shrinks (the neuron becomes more specific), if it was farther away (but
+still inside the perceptive area), $\sigma_i$ grows (the neuron becomes more general). The radius of
+the perceptive area is then just recalculated as $r_i = \rho \cdot \sigma_i$, with $\rho$ fixed
+globally for all neurons.
+
+\section*{Assignment 42}
+
+The real joke behind this (Hitchhiker's Guide to the Galaxy) is that the supercomputer Deep
+Thought computes 42 as "the answer to life, the universe and everything", but nobody actually
+remembers what the question was, the classic guess people make is "what is 6 times 7?".
+
+Since this is a TNN sheet, a more fitting question might be: how many McCulloch-Pitts threshold
+neurons, arranged in a 6x7 grid, are needed before the network can finally compute the answer to
+life, the universe and everything? Or in RBF terms: for a 6-7-1 RBF network with one neuron
+exactly on target, what is $K \times N$ if $K=6$ neurons sit in $N=7$ dimensions?
+
+\section*{Assignment 43}
+
+Init-sigma: use one fixed starting value sigma\_init, only used for the very first ROLF neuron.
+
+Minimum-sigma: new neuron gets the smallest sigma value currently present among all existing
+neurons.
+
+Maximum-sigma: new neuron gets the largest sigma value currently present among all existing
+neurons.
+
+Mean-sigma: new neuron gets the average (mean) of all current sigma values.
+
+\section*{Assignment 44}
+
+AI use: I used Claude to help put this comparison together, gave it the assignment text and the
+lecture's own formulas for SOM/Neural-Gas/LVQ as context, and checked the result against the slide
+formulas myself before writing it down here.
+
+All of these learn by moving center vectors $C_j$ a bit towards (or away from) a stimulus pX, the
+general shape is always something like $\Delta C_j = (\text{something}) \cdot (pX - C_j)$. What
+differs is only how that "something", i.e.\ how far the neighborhood of learning reaches and how
+strong it is, gets computed.
+
+SOM:
+\[
+\Delta C_j = \eta(t) \cdot h(\mathrm{dist}(i,j), t) \cdot (pX - C_j)
+\]
+dist(i,j) is the distance between neuron i and j on the fixed grid topology. All neurons can get
+updated, more or less depending on how far they are from the winner on the grid.
+
+Neural-Gas:
+\[
+\Delta C_j = \eta(t) \cdot h(\mathrm{dist}_L(i,j), t) \cdot (pX - C_j)
+\]
+same formula, but there is no grid, so dist$_L$(i,j) is just the rank/position of neuron j in a list
+L that gets sorted by distance to the stimulus every step. Neuron j being "close" on this list is
+not about physical neighborhood but about who currently responds similarly to the input.
+
+Multi-SOM / Multi-Neural-Gas: exactly the same two formulas as above, but only applied inside the
+one partner network that contains the winner. Every neuron belonging to a different partner
+network simply gets $\Delta C_j = 0$, regardless of distance.
+
+LVQ1: no neighborhood function at all, only the winner neuron i changes, and the sign depends on
+whether its class is correct, not on distance:
+\[
+\Delta C_i = \eta(t)\cdot(+1)\cdot(pX - C_i) \text{ if } Y_i = p\hat Y, \qquad
+\Delta C_i = \eta(t)\cdot(-1)\cdot(pX - C_i) \text{ if } Y_i \neq p\hat Y
+\]
+all other neurons: $\Delta C_k = 0$.
+
+LVQ2.1: two neurons change, the winner i and the second-best j, again with opposite signs, and
+only if three conditions hold at once (classes of i and j differ, the teacher class matches one of
+them, and the stimulus lies close to the border between the two classes):
+\[
+\Delta C_i = \eta(t)\cdot(+1)\cdot(pX - C_i), \qquad \Delta C_j = \eta(t)\cdot(-1)\cdot(pX - C_j)
+\]
+(assuming i already has the correct class, otherwise swap i and j), everything else is 0.
+
+So SOM and Neural-Gas spread learning smoothly over many neurons using an always-on, distance
+based neighborhood function (just measured differently, grid vs.\ rank list), Multi-SOM/Multi-Gas
+just restrict that same idea to one partner network, while LVQ1/2.1 throw the smooth neighborhood
+away entirely and instead update only 1 or 2 neurons with a hard plus/minus sign that depends on
+whether the classification was correct.
+
+\end{document}

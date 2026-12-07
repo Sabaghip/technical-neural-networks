@@ -56,6 +56,9 @@ assignments/
     solution.pdf
     eta_decay.py       # generates the learning-rate decay plot
     voronoi.py         # generates the Voronoi tessellation diagram
+  8/
+    solution.tex
+    solution.pdf
 README.md
 .gitignore
 ```
@@ -76,6 +79,7 @@ PA-A's `data/`) are included, since they're the input data needed to reproduce t
 | [05](assignments/5) | Explaining Resilient Propagation (RPROP) with literature citation · single-step vs. cumulative learning (revisited) · why a 1/t learning-rate schedule can stall training · proving an all-identity MLP of any depth collapses to a single 2-layer Perceptron (vector-matrix proof) · overfitting & weight decay · generalization with an original example | ✅ done |
 | [06](assignments/6) | MLP vs. RBF-network comparison · the three philosophies for setting RBF centers/widths · counting multiplications for the Moore-Penrose-Pseudo-Inverse weight solution · proposing AI-disclosure reporting aspects · extending RBF neurons from radial to elliptical (anisotropic) characteristics · deriving RBF gradients w.r.t. centers and widths · **PA-C:** a from-scratch RBF-Net (k-means centers, gradient-descent weights), empirically confirming the Moore-Penrose-Pseudo-Inverse theory from assignment 29 | ✅ done |
 | [07](assignments/7) | The 8-step Self-Organizing Map training algorithm · exponential learning-rate decay · a proposed SOM quality criterion (quantization error) · classification vs. clustering with a literature citation · Voronoi tessellation of 8 points · a formal proof of winner-stability under a single SOM learning step | ✅ done |
+| [08](assignments/8) | Advantages of Multi-SOM/Multi-Neural-Gas over classical SOM/Neural-Gas · clustering quality criteria (Silhouette, Calinski-Harabasz, gap statistic) · ROLF network learning rules and sigma initialization strategies · comparing the neighborhood-function mechanics of SOM, Neural-Gas, Multi-SOM/Gas, LVQ1 and LVQ2.1 | ✅ non-programming part done · 🔜 PA-D (programming) pending |
 
 *(This table — and the skills list below — is updated as each new assignment is completed.)*
 
@@ -132,6 +136,10 @@ PA-A's `data/`) are included, since they're the input data needed to reproduce t
   schedules, a proposed quality criterion, and a convergence/stability proof
 - Distinguishing classification from clustering with a properly cited literature source, and
   computing/visualizing a Voronoi tessellation
+- Comparing clustering-quality criteria (Silhouette Coefficient, Calinski-Harabasz, gap statistic)
+  and the ROLF network's region-growing / online learning rules
+- Recognizing a shared learning-rule structure across SOM, Neural-Gas, Multi-SOM, Multi-Neural-Gas
+  and LVQ variants, differing only in how the neighborhood/update scope is computed
 
 ## Tools
 
