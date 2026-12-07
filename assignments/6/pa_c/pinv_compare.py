@@ -1,8 +1,6 @@
 """
 PA-C EXTRA: compares gradient-descent-trained RBF-Net weights against weights
-computed directly via the Moore-Penrose-Pseudo-Inverse (assignment 29),
-RBFNet.fit_weights_pinv, for three regimes: P=K, P slightly > K, P >> K.
-Reports accuracy (test error) and time for both methods.
+computed directly via the Moore-Penrose-Pseudo-Inverse.
 """
 
 import time

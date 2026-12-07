@@ -1,11 +1,6 @@
 """
 PA-C: trains an RBF-Net (rbf.RBFNet) on training_data.txt and evaluates it on
-test_data.txt (same data format as PA-A/PA-B: two '#' header lines, then
-'x_1 ... x_N  yhat_1 ... yhat_M' per line).
-
-Demo task: reused from PA-A, dataset 04 -- a 2D continuous regression task
-(350 patterns, 80/20 train/test split) -- so the RBF-Net's performance can be
-compared directly against the MLP trained on the very same data in PA-A.
+test_data.txt.
 
 Usage: python3 main.py
 """
@@ -39,7 +34,7 @@ X_train, Y_train = load_patterns("training_data.txt", N_INPUTS)
 X_test, Y_test = load_patterns("test_data.txt", N_INPUTS)
 
 net = RBFNet(N_INPUTS, N_RBF, N_OUTPUTS, SEED)
-net.set_centers_input_driven(X_train)  # "Input Data Driven" philosophy (assignment 28)
+net.set_centers_input_driven(X_train)
 
 learning_curve = []
 for step in range(N_STEPS):

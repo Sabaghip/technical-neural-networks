@@ -48,7 +48,7 @@ class RBFNet:
         return C
 
     def set_centers_input_driven(self, X):
-        """'Input Data Driven' philosophy (assignment 28): k-means on the input
+        """'Input Data Driven' philosophy: k-means on the input
         data for the centers; width = distance to the nearest neighboring center."""
         self.C = self._kmeans(np.asarray(X, dtype=float))
         d = np.sqrt(((self.C[:, None, :] - self.C[None, :, :]) ** 2).sum(axis=2))
